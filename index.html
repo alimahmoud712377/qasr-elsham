@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قصر الشام | طعم الشام في قلب شبلنجة</title>
+  <meta name="description" content="مطعم قصر الشام العائلي في شبلنجة، بنها، القليوبية. مأكولات شامية، شاورما، مشويات، وجبات ومقبلات في أجواء عائلية دافئة." />
+
+  <!-- خط عربي واضح (Cairo & Tajawal) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --burgundy: #681829;
+      --burgundy-dark: #470e1b;
+      --burgundy-soft: #852439;
+      --gold: #c9a145;
+      --gold-light: #e5c97b;
+      --cream: #faf6ee;
+      --cream-card: #fffdf9;
+      --text-main: #2d1b1e;
+      --text-muted: #6e5a5d;
+      --border-soft: rgba(201, 161, 69, 0.28);
+      --shadow-sm: 0 4px 14px rgba(71, 14, 27, 0.06);
+      --shadow-md: 0 10px 28px rgba(71, 14, 27, 0.12);
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --transition: 0.25s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      background-color: var(--cream);
+      color: var(--text-main);
+      line-height: 1.75;
+      overflow-x: hidden;
+      padding-bottom: 76px; /* مساحة للزر العائم على الموبايل */
+    }
+
+    h1, h2, h3, h4, .brand-font {
+      font-family: 'Cairo', sans-serif;
+      line-height: 1.35;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* زخرفة شامية هندسية خفيفة بالخلفية */
+    .damascene-bg {
+      background-color: var(--burgundy-dark);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23c9a145' stroke-opacity='0.12' stroke-width='1'%3E%3Cpath d='M40 0 L50 30 L80 40 L50 50 L40 80 L30 50 L0 40 L30 30 Z'/%3E%3Ccircle cx='40' cy='40' r='14'/%3E%3Cpath d='M0 0 L20 20 M80 0 L60 20 M0 80 L20 60 M80 80 L60 60'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .damascene-cream-bg {
+      background-color: var(--cream);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23c9a145' stroke-opacity='0.1' stroke-width='1'%3E%3Cpath d='M32 4 L40 24 L60 32 L40 40 L32 60 L24 40 L4 32 L24 24 Z'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    section {
+      padding: 56px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .section-badge {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      background: rgba(201, 161, 69, 0.18);
+      border: 1px solid var(--border-soft);
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--burgundy-dark);
+      margin-bottom: 8px;
+    }
+
+    .section-subtitle {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .ornament-divider span {
+      width: 44px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .ornament-divider i {
+      width: 8px;
+      height: 8px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      display: inline-block;
+    }
+
+    /* الهيدر العلوي البسيط */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(71, 14, 27, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(201, 161, 69, 0.25);
+      padding: 12px 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+
+    .nav-crest {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), #9f7922);
+      color: var(--burgundy-dark);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .nav-links {
+      display: none;
+      gap: 20px;
+      list-style: none;
+      color: var(--cream);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-light);
+    }
+
+    .nav-cta {
+      background: var(--gold);
+      color: var(--burgundy-dark);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 8px 14px;
+      border-radius: 10px;
+      transition: var(--transition);
+    }
+
+    .nav-cta:hover {
+      background: var(--gold-light);
+    }
+
+    /* الأزرار */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 12px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      border: none;
+      transition: transform var(--transition), background var(--transition), box-shadow var(--transition);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--burgundy-dark);
+      box-shadow: 0 6px 20px rgba(201, 161, 69, 0.35);
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.05);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border: 1.5px solid var(--gold-light);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(201, 161, 69, 0.2);
+    }
+
+    .btn-burgundy {
+      background: var(--burgundy);
+      color: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-burgundy:hover {
+      background: var(--burgundy-dark);
+    }
+
+    .btn-outline-burgundy {
+      background: transparent;
+      color: var(--burgundy);
+      border: 1.5px solid var(--burgundy);
+    }
+
+    .btn-outline-burgundy:hover {
+      background: rgba(104, 24, 41, 0.06);
+    }
+
+    /* 1. قسم الهيرو */
+    .hero {
+      position: relative;
+      padding: 64px 0 72px;
+      text-align: center;
+      color: #fff;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .hero-arch {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 36px 20px;
+      border: 1.5px solid rgba(201, 161, 69, 0.45);
+      border-radius: 140px 140px 24px 24px;
+      background: rgba(71, 14, 27, 0.72);
+      backdrop-filter: blur(4px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(201, 161, 69, 0.16);
+      border: 1px solid rgba(201, 161, 69, 0.4);
+      color: var(--gold-light);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero-tagline {
+      font-size: 1.25rem;
+      color: var(--gold-light);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero-desc {
+      color: rgba(250, 246, 238, 0.86);
+      font-size: 0.98rem;
+      max-width: 500px;
+      margin: 0 auto 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    /* 2. من نحن */
+    .about-card {
+      background: var(--cream-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 28px 22px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      gap: 24px;
+    }
+
+    .about-text p {
+      color: var(--text-main);
+      margin-bottom: 14px;
+      font-size: 1.03rem;
+    }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .feature-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--cream);
+      border: 1px solid var(--border-soft);
+      padding: 14px;
+      border-radius: var(--radius-md);
+    }
+
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: rgba(104, 24, 41, 0.08);
+      color: var(--burgundy);
+      display: grid;
+      place-items: center;
+    }
+
+    .feature-box h3 {
+      font-size: 1rem;
+      color: var(--burgundy-dark);
+    }
+
+    .feature-box p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* 3. قائمة الطعام */
+    .menu-notice {
+      background: rgba(201, 161, 69, 0.14);
+      border: 1px dashed var(--gold);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--burgundy-dark);
+      margin-bottom: 24px;
+    }
+
+    .menu-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 24px;
+      scrollbar-width: none;
+    }
+
+    .menu-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex-shrink: 0;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--cream-card);
+      color: var(--burgundy-dark);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .tab-btn.active {
+      background: var(--burgundy);
+      color: #fff;
+      border-color: var(--burgundy);
+      box-shadow: 0 4px 12px rgba(104, 24, 41, 0.25);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .menu-card {
+      background: var(--cream-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform var(--transition);
+    }
+
+    .menu-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .menu-card.hidden {
+      display: none;
+    }
+
+    .menu-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .menu-item-name {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--burgundy-dark);
+    }
+
+    .menu-item-cat {
+      font-size: 0.78rem;
+      color: var(--gold);
+      background: rgba(104, 24, 41, 0.06);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .menu-item-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .menu-item-price {
+      align-self: flex-start;
+      background: rgba(201, 161, 69, 0.16);
+      color: var(--burgundy-dark);
+      border: 1px solid rgba(201, 161, 69, 0.4);
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* 4. معرض الصور */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .gallery-placeholder {
+      aspect-ratio: 4 / 3;
+      background: linear-gradient(145deg, #f3ebdc, #fffdf9);
+      border: 1.5px dashed var(--gold);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      color: var(--burgundy);
+      gap: 8px;
+    }
+
+    .gallery-placeholder span {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--burgundy-dark);
+    }
+
+    .gallery-placeholder small {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* 5. التقييمات */
+    .reviews-card {
+      background: linear-gradient(135deg, var(--burgundy-dark), var(--burgundy));
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 32px 22px;
+      text-align: center;
+      border: 1px solid rgba(201, 161, 69, 0.45);
+      box-shadow: var(--shadow-md);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .rating-score {
+      font-family: 'Cairo', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      line-height: 1.1;
+    }
+
+    .stars-row {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin: 10px 0 8px;
+      color: var(--gold-light);
+    }
+
+    .rating-meta {
+      font-size: 0.98rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 18px;
+    }
+
+    .reviews-note {
+      font-size: 0.88rem;
+      color: rgba(250, 246, 238, 0.78);
+      margin-bottom: 22px;
+    }
+
+    /* 6. الموقع والخريطة */
+    .location-wrapper {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .location-info {
+      background: var(--cream-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .info-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(104, 24, 41, 0.08);
+      color: var(--burgundy);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .info-row h3 {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .info-row p {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--burgundy-dark);
+    }
+
+    .plus-code {
+      direction: ltr;
+      display: inline-block;
+      font-family: monospace;
+      background: rgba(201, 161, 69, 0.16);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+
+    .location-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .map-frame {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 2px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+      min-height: 290px;
+      background: #eee;
+    }
+
+    .map-frame iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 290px;
+      border: 0;
+      display: block;
+    }
+
+    /* 7. تواصل معنا */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .contact-card {
+      background: var(--cream-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+    }
+
+    .contact-card h3 {
+      color: var(--burgundy-dark);
+      margin-bottom: 8px;
+      font-size: 1.12rem;
+    }
+
+    .placeholder-value {
+      display: inline-block;
+      background: rgba(201, 161, 69, 0.15);
+      border: 1px dashed var(--gold);
+      color: var(--burgundy-dark);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      margin: 6px 0 14px;
+    }
+
+    .contact-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .btn-whatsapp {
+      background: #1f7a44;
+      color: #fff;
+    }
+
+    .btn-whatsapp:hover {
+      background: #186236;
+    }
+
+    /* الفوتر */
+    footer {
+      background: var(--burgundy-dark);
+      color: rgba(250, 246, 238, 0.85);
+      text-align: center;
+      padding: 26px 16px;
+      border-top: 3px solid var(--gold);
+      font-size: 0.9rem;
+    }
+
+    /* زر الاتصال الثابت أسفل الشاشة على الموبايل */
+    .mobile-sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 95;
+      background: rgba(71, 14, 27, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1.5px solid var(--gold);
+      padding: 10px 16px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .mobile-sticky-bar .btn {
+      flex: 1;
+      padding: 11px 14px;
+      font-size: 0.95rem;
+    }
+
+    /* إشعار النسخ والمشاركة */
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--burgundy-dark);
+      color: #fff;
+      border: 1px solid var(--gold);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 100;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* حركات خفيفة عند التمرير */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* استجابة الشاشات المتوسطة والكبيرة */
+    @media (min-width: 640px) {
+      .hero h1 {
+        font-size: 3.1rem;
+      }
+
+      .hero-actions {
+        flex-direction: row;
+        justify-content: center;
+        max-width: none;
+      }
+
+      .about-features {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .location-actions,
+      .contact-buttons {
+        flex-direction: row;
+        justify-content: center;
+      }
+
+      .location-actions {
+        justify-content: flex-start;
+      }
+
+      .contact-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 900px) {
+      body {
+        padding-bottom: 0;
+      }
+
+      .nav-links {
+        display: flex;
+      }
+
+      .menu-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .location-wrapper {
+        grid-template-columns: 1fr 1.2fr;
+        align-items: stretch;
+      }
+
+      .mobile-sticky-bar {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body class="damascene-cream-bg">
+
+  <!-- شريط التنقل العلوي -->
+  <header class="top-nav">
+    <div class="container nav-inner">
+      <a href="#hero" class="nav-brand">
+        <span class="nav-crest" aria-hidden="true">ق</span>
+        <span>قصر الشام</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">عن المطعم</a></li>
+        <li><a href="#menu">المنيو</a></li>
+        <li><a href="#gallery">الصور</a></li>
+        <li><a href="#reviews">التقييمات</a></li>
+        <li><a href="#location">الموقع</a></li>
+        <li><a href="#contact">تواصل معنا</a></li>
+      </ul>
+      <a href="#menu" class="nav-cta">تصفح المنيو</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. قسم الهيرو -->
+    <section id="hero" class="hero damascene-bg">
+      <div class="container">
+        <div class="hero-arch">
+          <div class="hero-pill">
+            <span>مطعم عائلي — شبلنجة، بنها</span>
+          </div>
+          <h1>قصر الشام</h1>
+          <p class="hero-tagline">طعم الشام في قلب شبلنجة</p>
+          <p class="hero-desc">
+            نرحب بكم وبعائلاتكم الكريمة للاستمتاع بأشهى المأكولات الشامية والمشويات في أجواء دافئة وهادئة.
+          </p>
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn-gold">
+              <span>عرض المنيو</span>
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=F63G%2B2P7+%D8%B7%D8%B1%D9%8A%D9%82+%D8%B4%D8%A8%D9%84%D9%86%D8%AC%D8%A9+%D8%A8%D9%86%D9%87%D8%A7" target="_blank" rel="noopener" class="btn btn-outline-light">
+              <span>الاتجاهات</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. عن المطعم -->
+    <section id="about" class="reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">أهلاً بكم في قصر الشام</span>
+          <h2 class="section-title">مطعم عائلي بروح شامية دافئة</h2>
+          <div class="ornament-divider"><span></span><i></i><span></span></div>
+        </div>
+
+        <div class="about-card">
+          <div class="about-text">
+            <p>
+              يجمع مطعم <strong>قصر الشام</strong> بين كرم الضيافة والأجواء العائلية الهادئة في قلب شبلنجة، بنها، ليقدم لكم تجربة تناول طعام مريحة داخل المطعم مناسبة للعائلات والأصدقاء.
+            </p>
+            <p>
+              نحرص على تجهيز جلسات عائلية مريحة واستقبالكم يومياً لتستمتعوا بتشكيلة متنوعة من الشاورما، المشويات، الوجبات، السندوتشات، والمقبلات الشامية.
+            </p>
+          </div>
+
+          <div class="about-features">
+            <div class="feature-box">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <div>
+                <h3>أجواء عائلية</h3>
+                <p>مكان مهيأ ومريح لاستقبال العائلات</p>
+              </div>
+            </div>
+
+            <div class="feature-box">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+              </div>
+              <div>
+                <h3>تناول الطعام بالمطعم</h3>
+                <p>خدمة ضيافة مريحة في صالة الطعام</p>
+              </div>
+            </div>
+
+            <div class="feature-box">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <h3>موقع سهل الوصول</h3>
+                <p>على طريق شبلنجة مباشرة، بنها</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. قائمة الطعام -->
+    <section id="menu" class="reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">قائمة الطعام</span>
+          <h2 class="section-title">تشكيلة الأصناف والأقسام</h2>
+          <p class="section-subtitle">اختر القسم المطلوب لاستعراض الأصناف المتوفرة</p>
+          <div class="ornament-divider"><span></span><i></i><span></span></div>
+        </div>
+
+        <div class="menu-notice">
+          <strong>تنويه:</strong> الأصناف والأسعار المعروضة أدناه هي خانات تجريبية مؤقتة لحين إضافة المنيو والأسعار الفعلية للمطعم.
+        </div>
+
+        <div class="menu-tabs" role="tablist" aria-label="أقسام المنيو">
+          <button class="tab-btn active" data-category="all" type="button">الكل</button>
+          <button class="tab-btn" data-category="shawarma" type="button">شاورما</button>
+          <button class="tab-btn" data-category="grills" type="button">مشويات</button>
+          <button class="tab-btn" data-category="meals" type="button">وجبات</button>
+          <button class="tab-btn" data-category="sandwiches" type="button">سندوتشات</button>
+          <button class="tab-btn" data-category="appetizers" type="button">مقبلات</button>
+          <button class="tab-btn" data-category="drinks" type="button">مشروبات</button>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+          <!-- شاورما -->
+          <article class="menu-card" data-category="shawarma">
+            <div>
+              <div class="menu-card-top">
+                <h3 class="menu-item-name">[صنف شاورما 1]</h3>
+                <span class="menu-item-cat">شاورما</span>
+              </div>
+              <p class="menu-item-desc">[وصف الصنف والمكونات يضاف هنا عند اعتماد المنيو النهائي]</p>
+            </div>
+            <span class="menu-item-price">[السعر يضاف هنا]</span>
+          </article>
+
+          <article class="menu-card" data-category="shawarma">
+            <div>
+              <div class="menu-card-top">
+                <h3 class="menu-item-name">[صنف شاورما 2]</h3>
+                <span class="menu-item-cat">شاورما</span>
+              </div>
+              <p class="menu-item-desc">[وصف الصنف والمكونات يضاف هنا عند اعتماد المنيو النهائي]</p>
+            </div>
+            <span class="menu-item-price">[السعر يضاف هنا]</span>
+          </article>
+
+          <!-- مشويات -->
+          <article class="menu-card" data-category="grills">
+            <div>
+              <div class="menu-card-top">
+                <h3 class="menu-item-name">[صنف مشويات 1]</h3>
+                <span class="menu-item-cat">مشويات</span>
+              </div>
+              <p class="menu-item-desc">[وصف الصنف والمكونات يضاف هنا عند اعتماد المنيو النهائي]</p>
+            </div>
+            <span class="menu-item-price">[السعر يضاف هنا]</span>
+          </article>
+
+          <article class="menu-card" data-category="grills">
+            <div>
+              <div class="menu-card-top">
+                <h3 class="menu-item-name">[صنف مشويات 2]</h3>
+                <span class="menu-item-cat">مشويات</span>
+              </div>
+              <p class="menu-item-desc">[وصف الصنف والمكونات يضاف هنا عند اعتماد المنيو النهائي]</p>
+            </div>
+            <span class="menu-item-price">[السعر يضاف هنا]</span>
+          </article>
+
+          <!-- وجبات -->
+          <article class="menu-card" data-category="meals">
+            <div>
+              <div class="menu-card-top">
+                <h3 class="menu-item-name">[وجبة عائلية / فردية 1]</h3>
+                <span class="menu-item-cat">وجبات</span>
+              </div>
+              <p class="menu-item-desc">[تفاصيل الوجبة والإضافات تضاف هنا عند اعتماد المنيو]</p>
+            </div>
+            <span class="menu-item-price">[السعر يضاف هنا]</span>
+          </article>
+
+          <article class="menu-card" data-category="meals">
+            <div>
+              <div class="menu-card-top">
+                <h3 class="menu-item-name">[وجبة عائلية / فردية 2]</h3>
+                <span class="menu-item-cat">وجبات</span>
+              </div>
+              <p class="menu-item-desc">[تفاصيل الوجبة والإضافات تضاف هنا عند اعتماد المنيو]</p>
+            </div>
+            <span class="menu-item-price">[السعر يضاف هنا]</span>
+          </article>
+
+          <!-- سندوتشات -->
+          <article class="menu-card" data-category="sandwiches">
+            <div>
+              <div class="menu-card-top">
+                <h3 class="menu-item-name">[سندوتش 1]</h3>
+                <span class="menu-item-cat">سندوتشات</span>
+              </div>
+              <p class="menu-item-desc">[وصف السندوتش ونوع الخبز يضاف هنا]</p>
+            </div>
+            <span class="menu-item-price">[السعر يضاف هنا]</span>
+          </article>
+
+          <article class="menu-card" data-category="sandwiches">
+            <div>
+              <div class="menu-card-top">
+                <h3 class="menu-item-name">[سندوتش 2]</h3>
+                <span class="menu-item-cat">سندوتشات</span>
+              </div>
+              <p class="menu-item-desc">[وصف السندوتش ونوع الخبز يضاف هنا]</p>
+            </div>
+            <span class="menu-item-price">[السعر يضاف هنا]</span>
+          </article>
+
+          <!-- مقبلات -->
+          <article class="menu-card" data-category="appetizers">
+            <div>
+              <div class="menu-card-top">
+                <h3 class="menu-item-name">[صنف مقبلات 1]</h3>
+                <span class="menu-item-cat">مقبلات</span>
+              </div>
+              <p class="menu-item-desc">[وصف المقبلات يضاف هنا]</p>
+            </div>
+            <span class="menu-item-price">[السعر يضاف هنا]</span>
+          </article>
+
+          <article class="menu-card" data-category="appetizers">
+            <div>
+              <div class="menu-card-top">
+                <h3 class="menu-item-name">[صنف مقبلات 2]</h3>
+                <span class="menu-item-cat">مقبلات</span>
+              </div>
+              <p class="menu-item-desc">[وصف المقبلات يضاف هنا]</p>
+            </div>
+            <span class="menu-item-price">[السعر يضاف هنا]</span>
+          </article>
+
+          <!-- مشروبات -->
+          <article class="menu-card" data-category="drinks">
+            <div>
+              <div class="menu-card-top">
+                <h3 class="menu-item-name">[مشروب 1]</h3>
+                <span class="menu-item-cat">مشروبات</span>
+              </div>
+              <p class="menu-item-desc">[تفاصيل المشروب والحجم تضاف هنا]</p>
+            </div>
+            <span class="menu-item-price">[السعر يضاف هنا]</span>
+          </article>
+
+          <article class="menu-card" data-category="drinks">
+            <div>
+              <div class="menu-card-top">
+                <h3 class="menu-item-name">[مشروب 2]</h3>
+                <span class="menu-item-cat">مشروبات</span>
+              </div>
+              <p class="menu-item-desc">[تفاصيل المشروب والحجم تضاف هنا]</p>
+            </div>
+            <span class="menu-item-price">[السعر يضاف هنا]</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. معرض الصور -->
+    <section id="gallery" class="reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">معرض الصور</span>
+          <h2 class="section-title">لقطات من المطعم والأطباق</h2>
+          <p class="section-subtitle">مساحات مخصصة لإضافة الصور الحقيقية للمطعم والأكلات</p>
+          <div class="ornament-divider"><span></span><i></i><span></span></div>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-placeholder">
+            <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+            <span>[صورة صالة المطعم]</span>
+            <small>تُضاف الصورة الحقيقية لاحقاً</small>
+          </div>
+          <div class="gallery-placeholder">
+            <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+            <span>[صورة الشاورما]</span>
+            <small>تُضاف الصورة الحقيقية لاحقاً</small>
+          </div>
+          <div class="gallery-placeholder">
+            <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+            <span>[صورة المشويات]</span>
+            <small>تُضاف الصورة الحقيقية لاحقاً</small>
+          </div>
+          <div class="gallery-placeholder">
+            <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+            <span>[صورة الوجبات العائلية]</span>
+            <small>تُضاف الصورة الحقيقية لاحقاً</small>
+          </div>
+          <div class="gallery-placeholder">
+            <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+            <span>[صورة المقبلات]</span>
+            <small>تُضاف الصورة الحقيقية لاحقاً</small>
+          </div>
+          <div class="gallery-placeholder">
+            <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+            <span>[صورة واجهة المطعم]</span>
+            <small>تُضاف الصورة الحقيقية لاحقاً</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. تقييمات جوجل -->
+    <section id="reviews" class="reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">آراء الزوار</span>
+          <h2 class="section-title">تقييم المطعم على خرائط جوجل</h2>
+          <div class="ornament-divider"><span></span><i></i><span></span></div>
+        </div>
+
+        <div class="reviews-card">
+          <div class="rating-score">4.0 <span style="font-size: 1.3rem; color: #fff;">/ 5</span></div>
+          <div class="stars-row" aria-label="تقييم 4 من 5 نجوم">
+            <!-- 4 نجوم ممتلئة + نجمة فارغة -->
+            <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="rating-meta">بناءً على <strong>4 تقييمات</strong> على خرائط جوجل</p>
+          <p class="reviews-note">يمكنكم الاطلاع على التقييمات الفعلية أو إضافة تقييمكم مباشرة عبر صفحة المطعم على خرائط جوجل.</p>
+          <a href="https://www.google.com/maps/search/?api=1&query=F63G%2B2P7+%D8%B7%D8%B1%D9%8A%D9%82+%D8%B4%D8%A8%D9%84%D9%86%D8%AC%D8%A9+%D8%A8%D9%86%D9%87%D8%A7" target="_blank" rel="noopener" class="btn btn-gold">
+            <span>مشاهدة التقييمات على خرائط جوجل</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. الموقع والاتجاهات -->
+    <section id="location" class="reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">العنوان والخريطة</span>
+          <h2 class="section-title">تفضل بزيارتنا في شبلنجة</h2>
+          <div class="ornament-divider"><span></span><i></i><span></span></div>
+        </div>
+
+        <div class="location-wrapper">
+          <div class="location-info">
+            <div class="info-row">
+              <div class="info-icon" aria-hidden="true">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <h3>العنوان</h3>
+                <p>طريق شبلنجة، بنها، القليوبية 6486443</p>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <div class="info-icon" aria-hidden="true">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20"/></svg>
+              </div>
+              <div>
+                <h3>الرمز الجغرافي (Plus Code)</h3>
+                <p><span class="plus-code">F63G+2P7</span></p>
+              </div>
+            </div>
+
+            <div class="location-actions">
+              <a href="https://www.google.com/maps/search/?api=1&query=F63G%2B2P7+%D8%B7%D8%B1%D9%8A%D9%82+%D8%B4%D8%A8%D9%84%D9%86%D8%AC%D8%A9+%D8%A8%D9%86%D9%87%D8%A7" target="_blank" rel="noopener" class="btn btn-burgundy">
+                <span>الاتجاهات عبر خرائط جوجل</span>
+              </a>
+              <button type="button" id="shareLocationBtn" class="btn btn-outline-burgundy">
+                <span>مشاركة الموقع</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="map-frame">
+            <iframe
+              title="خريطة موقع مطعم قصر الشام"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://maps.google.com/maps?q=F63G%2B2P7%20%D8%B4%D8%A8%D9%84%D9%86%D8%AC%D8%A9%20%D8%A8%D9%86%D9%87%D8%A7&t=&z=16&ie=UTF8&iwloc=&output=embed">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. تواصل معنا -->
+    <section id="contact" class="reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">تواصل معنا</span>
+          <h2 class="section-title">الطلبات والاستفسارات</h2>
+          <div class="ornament-divider"><span></span><i></i><span></span></div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>رقم الهاتف والواتساب</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">للحجز أو الاستفسار تواصل معنا مباشرة</p>
+            <div class="placeholder-value">[رقم الهاتف يُضاف هنا]</div>
+            <div class="contact-buttons">
+              <a href="tel:" id="callBtnMain" class="btn btn-burgundy">
+                <span>اتصال هاتفي</span>
+              </a>
+              <a href="https://wa.me/" id="whatsappBtnMain" target="_blank" rel="noopener" class="btn btn-whatsapp">
+                <span>مراسلة واتساب</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <h3>مواعيد العمل</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem;">ساعات استقبال الزوار والعائلات</p>
+            <div class="placeholder-value">[مواعيد العمل اليومية تُضاف هنا]</div>
+            <p style="color: var(--text-muted); font-size: 0.88rem; margin-top: 6px;">
+              طريق شبلنجة، بنها، القليوبية 6486443
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- الفوتر -->
+  <footer>
+    <div class="container">
+      <p style="font-weight: 700; color: var(--gold-light); margin-bottom: 4px;">مطعم قصر الشام — طعم الشام في قلب شبلنجة</p>
+      <p>طريق شبلنجة، بنها، القليوبية • جميع الحقوق محفوظة</p>
+    </div>
+  </footer>
+
+  <!-- زر الاتصال الثابت للموبايل -->
+  <div class="mobile-sticky-bar">
+    <a href="tel:" id="stickyCallBtn" class="btn btn-gold">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span>اتصل الآن</span>
+    </a>
+    <a href="https://www.google.com/maps/search/?api=1&query=F63G%2B2P7+%D8%B7%D8%B1%D9%8A%D9%82+%D8%B4%D8%A8%D9%84%D9%86%D8%AC%D8%A9+%D8%A8%D9%86%D9%87%D8%A7" target="_blank" rel="noopener" class="btn btn-outline-light">
+      <span>الموقع</span>
+    </a>
+  </div>
+
+  <!-- إشعار منبثق -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // 1. فلترة أقسام المنيو
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const menuCards = document.querySelectorAll('.menu-card');
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const selected = btn.dataset.category;
+        menuCards.forEach(card => {
+          if (selected === 'all' || card.dataset.category === selected) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 2. دالة إظهار الإشعار
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2800);
+    }
+
+    // 3. زر مشاركة الموقع
+    const shareLocationBtn = document.getElementById('shareLocationBtn');
+    const mapShareUrl = 'https://www.google.com/maps/search/?api=1&query=F63G%2B2P7+%D8%B7%D8%B1%D9%8A%D9%82+%D8%B4%D8%A8%D9%84%D9%86%D8%AC%D8%A9+%D8%A8%D9%86%D9%87%D8%A7';
+
+    shareLocationBtn.addEventListener('click', async () => {
+      const shareData = {
+        title: 'مطعم قصر الشام - شبلنجة',
+        text: 'موقع مطعم قصر الشام: طريق شبلنجة، بنها، القليوبية (F63G+2P7)',
+        url: mapShareUrl
+      };
+
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+        } catch (err) {
+          // في حال إلغاء المستخدم للمشاركة
+        }
+      } else if (navigator.clipboard) {
+        try {
+          await navigator.clipboard.writeText(mapShareUrl);
+          showToast('تم نسخ رابط الموقع بنجاح');
+        } catch {
+          showToast('تعذر نسخ الرابط، يمكنك فتح الخريطة مباشرة');
+        }
+      } else {
+        showToast('رابط الموقع: ' + mapShareUrl);
+      }
+    });
+
+    // 4. تنبيه لطيف للأزرار لحين إضافة رقم الهاتف الفعلي
+    ['callBtnMain', 'whatsappBtnMain', 'stickyCallBtn'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('click', (e) => {
+        const href = el.getAttribute('href');
+        if (href === 'tel:' || href === 'https://wa.me/') {
+          e.preventDefault();
+          showToast('يرجى إضافة رقم الهاتف الفعلي في الكود أولاً');
+        }
+      });
+    });
+
+    // 5. حركة ظهور خفيفة للأقسام عند التمرير
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      revealEls.forEach(el => observer.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('visible'));
+    }
+  </script>
+</body>
+</html>
